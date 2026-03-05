@@ -1,0 +1,246 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --bg-light: #f9fafb;
+  --card-light: #ffffff;
+  --text-light: #111827;
+  --border-light: #e5e7eb;
+
+  --bg-dark: #111827;
+  --card-dark: #1f2937;
+  --text-dark: #f9fafb;
+  --border-dark: #374151;
+
+  --primary: #2563eb;
+  --transition: 0.2s ease;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  transition: var(--transition);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+}
+
+/* Light Mode */
+body.light-mode {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* =========================
+   HEADER (Title + Toggle)
+========================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 25px 0 10px;
+  opacity: 0.7;
+}
+
+/* =========================
+   HR
+========================= */
+hr {
+  border: none;
+  height: 1px;
+  background: var(--border-dark);
+  margin: 30px 0;
+}
+
+body.light-mode hr {
+  background: var(--border-light);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  padding: 8px 14px;
+  margin: 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--primary);
+  color: white;
+  transition: var(--transition);
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input {
+  padding: 8px 12px;
+  margin: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  background: var(--card-dark);
+  color: var(--text-dark);
+  outline: none;
+  transition: var(--transition);
+  min-width: 150px;
+}
+
+input:focus {
+  border-color: var(--primary);
+}
+
+body.light-mode input {
+  background: var(--card-light);
+  color: var(--text-light);
+  border: 1px solid var(--border-light);
+}
+
+/* =========================
+   BOOK CARDS
+========================= */
+.book-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--card-dark);
+  margin-bottom: 14px;
+  border: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  transition: var(--transition);
+}
+
+.book-card:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+body.light-mode .book-card {
+  background: var(--card-light);
+  border: 1px solid var(--border-light);
+}
+
+/* =========================
+   BOOK INFO
+========================= */
+.book-info {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.book-info b {
+  font-weight: 600;
+}
+
+/* =========================
+   ADD BOOK SECTION
+========================= */
+.add-book-section {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--card-dark);
+  margin-bottom: 20px;
+  border: 1px solid var(--border-dark);
+}
+
+body.light-mode .add-book-section {
+  background: var(--card-light);
+  border: 1px solid var(--border-light);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media screen and (max-width: 600px) {
+  .book-info, .add-book-section {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input, button {
+    width: 100%;
+  }
+}
+
+/* =========================
+   TOGGLE SWITCH
+========================= */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-switch label {
+  width: 42px;
+  height: 24px;
+  background: var(--border-dark);
+  border-radius: 999px;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body.light-mode .toggle-switch label {
+  background: var(--border-light);
+}
+
+.toggle-switch .switch-ball {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: var(--transition);
+}
+
+.toggle-switch input:checked + label {
+  background: var(--primary);
+}
+
+.toggle-switch input:checked + label .switch-ball {
+  transform: translateX(18px);
+}

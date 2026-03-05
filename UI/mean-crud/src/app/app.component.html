@@ -1,0 +1,65 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Books Application</h2>
+
+    <div class="toggle-switch">
+      <input type="checkbox" id="themeToggle" (change)="toggleTheme()">
+      <label for="themeToggle">
+        <span class="switch-ball"></span>
+      </label>
+    </div>
+  </div>
+
+  <h3>Add Book</h3>
+  <div class="add-book-section">
+    <div class="book-info">
+      <input id="newBook" placeholder="Title">
+      <input id="newDesc" placeholder="Description">
+      <input id="newPrice" placeholder="Price">
+    </div>
+    <div>
+      <button (click)="addBook()">Add Book</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <h3>Book List</h3>
+
+  @for (book of books; track book.id) {
+    <div class="book-card">
+
+      @if (editingBookId !== book.id) {
+        <div class="book-info">
+          <b>{{ book.title }}</b>
+          <p>{{ book.desc }}</p>
+          <p>${{ book.price }}</p>
+        </div>
+        <div>
+          <button (click)="startEdit(book)">Edit</button>
+          <button (click)="deleteBook(book.id)">Delete</button>
+        </div>
+      }
+
+      @if (editingBookId === book.id) {
+        <div class="book-info">
+          <input [(ngModel)]="editingTitle">
+          <input [(ngModel)]="editingDesc">
+          <input [(ngModel)]="editingPrice">
+        </div>
+        <div>
+          <button (click)="updateBook()">Save</button>
+          <button (click)="cancelEdit()">Cancel</button>
+        </div>
+      }
+
+    </div>
+  } @empty {
+    <p>No books available</p>
+  }
+
+</div>
+
+<router-outlet></router-outlet>
